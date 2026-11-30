@@ -11,10 +11,11 @@ let makeWASocket;
 let useMultiFileAuthState;
 let DisconnectReason;
 const { texts, publicReply, isGroupJid, normalizeCommand, digits } = require('./logic');
+const Delivery=require('./order-delivery-template');
 const { OrderStore, parseOrderForm, parseAmount, rupiah, normalizeId } = require('./order-system');
 const { LuckyverseGame, ITEMS, PICKAXES, levelInfo } = require('./luckyverse-game');
 
-const B = require('../shared'), M=require('../media-bridge');
+const B = require('../shared'), M=require('../media-bridge'), privateOrder=require('./private-order-chat');
 const ROOT = __dirname;
 const CFG = path.join(ROOT, 'config.json');
 const AUTH = path.join(ROOT, 'auth_info_baileys');
@@ -166,6 +167,73 @@ function resolveOrderReference(chat, msg, args) {
 
 const inProgress = new Set();
 let activeSocket = null;
+let channelIdResolved = false;
+let channelLookupRunning = false;
+// Website V1.6: use the existing authenticated socket; no new pairing.
+let stopWebsiteBridge = null;
+let websiteBridgeSocket = null;
+function stopWebsiteConnection(sock) {
+  if (sock && websiteBridgeSocket !== sock) return;
+  if (stopWebsiteBridge) stopWebsiteBridge();
+  stopWebsiteBridge = null;
+  websiteBridgeSocket = null;
+}
+function startWebsiteConnection(sock) {
+  stopWebsiteConnection();
+  const file = path.join(ROOT, 'website-bridge.json');
+  try {
+    const c = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+    if (c.enabled !== true) { console.log('[WEBSITE BRIDGE] Disabled. Edit wa/website-bridge.json to enable.'); return; }
+    const token = String(process.env.WA_BRIDGE_TOKEN || c.token || '').trim();
+    const adminTestGroup = String(c.adminTestGroup || '').trim();
+    const receiptTestGroup = String(c.receiptTestGroup || adminTestGroup).trim();
+    const receiptChannelId = String(c.receiptChannelId || '120363431779620058@newsletter').trim();
+    if (!/^\d+@newsletter$/.test(receiptChannelId)) throw Error('Invalid receipt Channel ID');
+    const publishReceipts = c.publishReceipts === true;
+    const validGroup = jid => /^\d+(?:-\d+)?@g\.us$/.test(jid);
+    const old = loadConfig();
+    if (!validGroup(adminTestGroup) || !validGroup(receiptTestGroup)) throw Error('Set private test group JID(s), ending @g.us.');
+    if ([adminTestGroup, receiptTestGroup].some(jid => jid === old.groupId || jid === old.luckyverseGroupId)) throw Error('Store/Luckyverse groups are not allowed for staging notifications.');
+    if (token.length < 32) throw Error('Set the V1.6 bridge token.');
+    const { startOrivelaBridge } = require('./orivela-bridge.cjs');
+    let lastErrorLog = 0;
+    websiteBridgeSocket = sock;
+    stopWebsiteBridge = startOrivelaBridge({
+      baseUrl: 'https://orivela.web.id', token, adminTestGroup, receiptTestGroup,
+      receiptChannelId, publishReceipts, publishAdmin:c.publishAdmin===true,
+      sendProductionText: async (destination,text) => {
+        if(c.publishAdmin!==true || destination!==adminTestGroup || activeSocket!==sock || websiteBridgeSocket!==sock)throw Error('Production admin disabled');
+        const sent=await sock.sendMessage(destination,{text});if(!sent?.key?.id)throw Error('No message ID');
+      },
+      sendPublicReceipt: async (destination, text, image) => {
+        if (!publishReceipts || destination !== receiptChannelId || activeSocket !== sock || websiteBridgeSocket !== sock) throw Error('Public receipt disabled');
+        const sent = await sock.sendMessage(destination, image ? {image, mimetype:'image/png', caption:text} : {text});
+        if (!sent?.key?.id) throw Error('WhatsApp did not return message ID');
+      },
+      journal: path.join(ROOT, 'data', 'website-bridge-journal.json'),
+      sendText: async (destination, text) => {
+        if (activeSocket !== sock || websiteBridgeSocket !== sock) throw Error('WA disconnected');
+        if (![adminTestGroup, receiptTestGroup].includes(destination)) throw Error('Invalid test destination');
+        const sent = await sock.sendMessage(destination, { text: text.startsWith('[STAGING') ? text : '[STAGING] ' + text });
+        if (!sent?.key?.id) throw Error('WhatsApp did not return a message ID');
+      },
+      onError: error => {
+        if (Date.now() - lastErrorLog > 30000) {
+          lastErrorLog = Date.now();
+          // Never print token, request headers, or message contents.
+          const message = String(error?.message || '');
+          console.error('[WEBSITE BRIDGE]', /^Bridge HTTP \d+$/.test(message) ? message : 'Request/send failed; will retry.');
+        }
+      }
+    });
+    console.log('[WEBSITE BRIDGE] Started. Staging stays private.');
+    console.log('[RECEIPT CHANNEL] '+receiptChannelId+' | '+(publishReceipts ? 'Armed for production receipts only' : 'Configured; public sending OFF'));
+  } catch (error) {
+    stopWebsiteConnection();
+    console.error('[WEBSITE BRIDGE] Setup failed; check JSON config, token and private group IDs. Existing bot remains online.');
+  }
+}
+
 let retryHandle = null;
 
 function loadConfig() {
@@ -1015,10 +1083,10 @@ function selectPackage(input) {
 function catalogMessage(query) {
   const rows=catalogRows();
   query=String(query||'').toLowerCase().trim();
-  if(!query) return '✦ Produk: '+[...new Set(rows.map(r=>r.product))].join(', ')+'\nContoh .harga Netflix atau .harga P008';
-  const matches=rows.filter(r=>r.product.toLowerCase().includes(query)||r.sku.toLowerCase()===query);
+  if(!query) return '✦ Produk: '+[...new Set(rows.map(r=>r.product))].join(', ')+'\nContoh .harga Netflix';
+  const matches=rows.filter(r=>Delivery.catalogMatch(r,query));
   if(!matches.length) return 'Produk tidak ditemukan. Ketik .harga.';
-  return '✦ DAFTAR PAKET ✦\n'+matches.map(r=>`${r.sku} | ${r.product} | ${r.variant} | ${r.duration} | ${r.amount===null?'Harga belum aktif':rupiah(r.amount)}${r.note&&r.amount!==null?' · '+r.note:''}`).join('\n')+'\nAdmin: reply NEW ORDER dengan .ambil KODE. Pastikan paket sesuai permintaan buyer.';
+  return '✦ DAFTAR PAKET ✦\n'+matches.map(r=>`${r.product} | ${r.variant} | ${r.duration} | ${r.amount===null?'Harga belum aktif':rupiah(r.amount)}${r.note&&r.amount!==null?' · '+r.note:''}`).join('\n')+'\nSalin paket yang diinginkan ke form .order.';
 }
 // Admin-only list. Read live catalog so codes and prices never drift from .ambil.
 function catalogCodePages(query) {
@@ -1053,7 +1121,8 @@ function adminOrderMessage(order) {
     `Produk (isian buyer): ${request.product}`,
     `Varian / Tipe: ${request.variant}`,
     `Durasi: ${request.duration}`,
-    `Device/Lokasi: ${order.device}`,
+    `Device: ${order.device}`,
+    `Lokasi: ${order.location || '-'}`,
     `Voucher: ${order.voucher || '-'}`,
     `Diskon voucher: ${rupiah(order.discount || 0)}`,
     ...(invoice ? [`Paket terkunci: ${order.sku || '-'} | ${order.product} | ${order.variant} | ${order.duration}`, `Total tagihan: ${rupiah(invoice.amount)}`, `Kirim ulang: .qris #${order.id}`, `Verifikasi setelah dana masuk: .paid #${order.id} ${invoice.amount}`] : [
@@ -1172,9 +1241,11 @@ async function flushProcessingNotifications(sock) {
   }
 }
 
+function websiteOnly(){try{return JSON.parse(fs.readFileSync(path.join(ROOT,'website-bridge.json'),'utf8')).websiteOnly===true}catch{return false}}
 async function handleOrderForm(sock, chat, msg, raw, cfg) {
   const parsed = parseOrderForm(raw);
   if (!parsed) return false;
+  if(websiteOnly()){await sendText(sock,chat,"Hii, lovelies! ♡ Pemesanan baru melalui https://orivela.web.id",msg);return true;}
   if (!storeIsOpen()) {
     await sendStoreClosedReminder(sock, chat, msg);
     return true;
@@ -1221,13 +1292,13 @@ async function handleOrderForm(sock, chat, msg, raw, cfg) {
     const result = orders.add({
       sourceKey, groupId: chat, buyerJid: msgSender(msg), buyerAccountId:buyerPrivate||msgSender(msg),
       buyerPhone: phone.phone, buyerPhoneSource: phone.source,
-      name: parsed.fields.name, ...requestedPackage, device: parsed.fields.device,
+      name: parsed.fields.name, ...requestedPackage, device: parsed.fields.device, location: parsed.fields.location || '-',
       requestedPackage, adminSelectRequired:true, sku:null, originalPrice:null, discount, total:null, voucher,
       quote: { key: {remoteJid:chat,id:msg.key.id,participant:msg.key.participant,fromMe:false}, message:{conversation:raw} }
     });
     if (!result.created) return true;
     const order = result.order;
-    try { const sent=await sendText(sock,chat,texts.orderReceived.replaceAll('{order_id}', '#'+order.id)+'\n\nBalas pesan ini atau QRIS untuk menghubungi staff. Alternatif: .pesan #'+order.id+' isi pesan. Kirim bukti bayar dengan reply QRIS; jangan kirim password/OTP di grup.',msg); if(sent?.key?.id){order.waReplyIds=[sent.key.id];orders.save();} }
+    try { const sent=await sendText(sock,chat,texts.orderReceived.replaceAll('{order_id}', '#'+order.id)+'\n\nBalas pesan ini atau QRIS untuk menghubungi staff. Alternatif: .pesan #'+order.id+' isi pesan. Kirim bukti bayar dengan reply QRIS. Untuk diskusi, chat pribadi nomor bot; chat order akan diteruskan ke room staff Discord selama order belum diarsipkan. Ketik .stopchat untuk berhenti. Jangan kirim password/OTP di grup.',msg); if(sent?.key?.id){order.waReplyIds=[sent.key.id];orders.save();} }
     catch(error){console.error(`Konfirmasi order #${order.id} gagal:`,error.message);}
     try { if(isGroupJid(cfg.adminGroupId)&&cfg.adminGroupId!==chat)await notifyAdmin(sock,cfg.adminGroupId,order); }
     catch(error){ console.error(`Notif order #${order.id} tertunda:`,error.message); }
@@ -1420,44 +1491,53 @@ async function handleAdminOrderCommand(sock, msg, chat, parts, command, context=
     } catch (error) {
       console.error(`Gagal kirim konfirmasi DONE #${current.id}:`, error.message);
     }
+    if(!context&&current.deliverySentAt)await respond(await sendDonePrivate(sock,current));
   }
 }
 
+async function sendDonePrivate(sock,o){
+  if(!o.doneAt||!o.deliverySentAt)return 'Notifikasi privat belum dikirim: data akses belum tercatat dikirim.';
+  if(o.donePrivateAttemptAt)return 'Notifikasi DONE privat sudah diajukan sebelumnya. Cek chat buyer sebelum mengirim ulang.';
+  o.donePrivateAttemptAt=new Date().toISOString();orders.save();
+  try{const sent=await privateOrder.sendPrivate(sock,o,texts.completed.replaceAll('{id}',o.id)+'\n\n☾ Don\'t forget!\nWajib isi RNK dan kirim screenshot login maksimal 5 jam setelah order selesai. Kirim foto di chat pribadi ini (diteruskan ke staff Discord). Jika ada beberapa order, reply pesan ini. Jangan tampilkan password/OTP. ♡',sendText);privateOrder.remember(o,sent.sent);o.donePrivateSentAt=new Date().toISOString();o.donePrivateTransportStatus=sent.status;orders.save();return 'ORDER COMPLETED privat: '+privateOrder.statusText(sent);}catch(e){return 'Notifikasi DONE privat belum pasti. Cek chat WA buyer; jangan kirim ulang otomatis.';}
+}
 const dcActions=new Set();
 function dcAdmin(actor){if(!/^\d{17,22}$/.test(actor?.id||''))throw Error('Staff Discord tidak valid.');return {key:'dc:'+actor.id,ids:['dc:'+actor.id],name:String(actor.name||'Staff Discord').replace(/[\r\n\t]/g,' ').slice(0,50)};}
 function requireWAOrder(id){const o=orders.byId(id);if(!o||o.groupId!==loadConfig().groupId||!isGroupJid(o.groupId))throw Error('Order WA tidak ditemukan di Store aktif.');return o;}
-function actualBuyer(o){for(const value of [o.buyerAccountId,o.buyerJid,o.quote?.key?.participant]){if(typeof value==='string'&&/^\d+(?::\d+)?@(?:s\.whatsapp\.net|lid)$/.test(value))return value.replace(/:\d+@/,'@');}throw Error('Identitas WA pengirim asli tidak tersedia. Jangan kirim akun ke nomor dari form.');}
+function actualBuyer(o){const dest=privateOrder.target(o);if(dest)return dest;throw Error('Identitas WA pengirim asli tidak tersedia. Jangan kirim akun ke nomor dari form.');}
 async function discordOrderAction(id,actor,action,value=''){if(!activeSocket||!B.waSender)throw Error('WhatsApp belum online.');return performDiscordOrderAction(activeSocket,id,actor,action,value);}
 async function performDiscordOrderAction(sock,id,actor,action,value=''){
   const o=requireWAOrder(id), admin=dcAdmin(actor);if(dcActions.has(id))throw Error('Order sedang diproses.');dcActions.add(id);
   try{
-    if(action==='send'||action==='reply'){
-      if(o.cancelledAt||o.doneAt)throw Error('Order sudah selesai/dibatalkan.');
+    if(action==='private'||action==='reply')throw Error('Fitur chat staff ke WA ditunda. Gunakan WhatsApp langsung.');
+    if(action==='send'){
+      if(o.cancelledAt||o.privateChat?.closedAt||(o.doneAt&&action!=='private'))throw Error('Order sudah selesai/dibatalkan atau diarsipkan.');
       if(action==='send'&&(!o.paidAt||o.deliverySentAt))throw Error('Pengiriman akun hanya setelah PAID dan belum pernah dikirim.');
       const claim=adminLocks.claim(id,admin);if(claim.error)throw Error(claim.error);
       const text=String(value).trim();if(!text||text.length>1500)throw Error('Isi pesan 1–1500 karakter.');
       if(action==='send'){
         // No account payload is saved or posted into the Discord channel or WA group.
         if(o.deliveryAttemptAt)throw Error('Pengiriman sebelumnya belum pasti. Owner harus cek chat WA sebelum mencoba ulang secara manual.');
-        const jid=actualBuyer(o);o.deliveryAttemptAt=new Date().toISOString();orders.save();
-        try{await sendText(sock,jid,'✦ ORIVELA Starfall · #'+id+' ♡\n\n'+text+'\n\nJaga informasi akun ini secara privat.');}catch{throw Error('Pengiriman belum terkonfirmasi. Cek chat WA buyer; jangan kirim ulang otomatis.');}
-        o.deliverySentAt=new Date().toISOString();orders.save();return 'Data pesanan terkirim ke chat pribadi buyer WA. Klik Selesaikan setelah diperiksa.';
+        const message=Delivery.render(o,text);
+        actualBuyer(o);o.deliveryAttemptAt=new Date().toISOString();orders.save();
+        let result;try{result=await privateOrder.sendPrivate(sock,o,message,sendText);privateOrder.remember(o,result.sent);}catch{throw Error('Pengiriman belum terkonfirmasi. Cek chat WA buyer; jangan kirim ulang otomatis.');}
+        o.deliverySentAt=new Date().toISOString();o.deliveryTransportStatus=result.status;orders.save();return 'Data pesanan: '+privateOrder.statusText(result)+' Klik Selesaikan hanya setelah buyer menerima data.';
       }
-      const sent=await sendText(sock,o.groupId,'✦ ORIVELA Staff · #'+id+'\n'+text,o.quote);
-      if(sent?.key?.id){o.waReplyIds=[...new Set([...(o.waReplyIds||[]),sent.key.id])].slice(-30);orders.save();}return 'Balasan terkirim ke grup Store WA.';
     }
+    if(action==='proof'){if(o.cancelledAt||o.privateChat?.closedAt||!o.loginProofAt)throw Error('Belum ada screenshot untuk diperiksa.');const claim=adminLocks.claim(id,admin);if(claim.error)throw Error(claim.error);o.loginProofReviewedAt=new Date().toISOString();o.loginProofReviewedBy=actor.id;orders.save();return 'Bukti login ditandai sudah diperiksa oleh staff. Tidak mengubah status pembayaran.';}
     if(!['ambil','qris','paid','d','cancel','lepas'].includes(action))throw Error('Aksi tidak dikenal.');
     if(action==='cancel'&&value!=='BELUM BAYAR')throw Error('Konfirmasi BELUM BAYAR setelah cek merchant.');
     if(action==='d'&&!o.deliverySentAt&&!o.doneAt)throw Error('Kirim data akun lewat tombol Kirim Akun dahulu.');
-    let result='';await handleAdminOrderCommand(sock,{message:{}},null,['.'+action,id,...String(value).trim().split(/\s+/).filter(Boolean)],action,{admin,respond:async t=>{result+=(result?'\n':'')+t;}});return result||'Aksi selesai. Cek status order.';
+    let result='';await handleAdminOrderCommand(sock,{message:{}},null,['.'+action,id,...String(value).trim().split(/\s+/).filter(Boolean)],action,{admin,respond:async t=>{result+=(result?'\n':'')+t;}});if(action==='d'&&o.doneAt&&o.deliverySentAt&&adminLocks.data.claims[id]&&adminLocks.sameOwner(adminLocks.data.claims[id],admin))result+='\n'+await sendDonePrivate(sock,o);return result||'Aksi selesai. Cek status order.';
   }finally{dcActions.delete(id);}
 }
+const privateChat=privateOrder.setup({orders,bridge:B,sendText,download:promos.downloadPhoto,quoteId:quoteMessageId,media:M});
 const relayInFlight=new Set();
 async function forwardOrderReply(sock,chat,msg,raw,cfg){
   if(chat!==cfg.groupId||!msg.key.id)return false;
   const explicit=/^\.(?:pesan|bukti)\s+#?(ORV-[A-F0-9]{12})(?:\s+([\s\S]*))?$/i.exec(raw),quote=quoteMessageId(msg.message);
   const o=explicit?orders.byId(explicit[1].toUpperCase()):quote?orders.data.orders.find(x=>x.quote?.key?.id===quote||x.waReplyIds?.includes(quote)):null;
-  if(!o||o.groupId!==chat||o.doneAt||o.cancelledAt)return false;
+  if(!o||o.groupId!==chat||o.cancelledAt||o.privateChat?.closedAt||(o.doneAt&&!(o.deliverySentAt&&explicit&&/^\.bukti\s/i.test(raw))))return false;
   const sender=[msg.key.participant,msg.key.participantAlt,msg.key.participantPhone].filter(Boolean).map(x=>String(x).replace(/:\d+@/,'@'));
   const buyers=[o.buyerJid,o.buyerAccountId,o.quote?.key?.participant].filter(Boolean).map(x=>String(x).replace(/:\d+@/,'@'));
   if(!sender.some(x=>buyers.includes(x)))return false;
@@ -1466,7 +1546,7 @@ async function forwardOrderReply(sock,chat,msg,raw,cfg){
   try{if(m.imageMessage||m.videoMessage){if(Number((m.imageMessage||m.videoMessage).fileLength)>M.MAX)throw Error('Media maksimal 8 MiB.');media=M.validate(await promos.downloadPhoto(sock,msg));}
     const text=String(explicit?explicit[2]||'':raw).slice(0,1500);if(!text&&!media)return false;
     if(!B.waOrderReply)throw Error('Discord belum online.');
-    await B.waOrderReply(o,{key,text,media});o.waForwarded=[...(o.waForwarded||[]),key].slice(-100);orders.save();return true;
+    const proof=!!o.deliverySentAt&&media?.type==='image'&&/^\.bukti\s/i.test(raw);await B.waOrderReply(o,{key,text,media,source:'group',proof});o.waForwarded=[...(o.waForwarded||[]),key].slice(-200);if(proof){o.loginProofAt=new Date().toISOString();delete o.loginProofReviewedAt;delete o.loginProofReviewedBy;}orders.save();return true;
   }catch(e){await sendText(sock,chat,'✦ Pesan ke staff Discord belum terkirim. Coba reply lagi atau .pesan #'+o.id+' isi pesan. Jangan kirim password/OTP di grup.',msg).catch(()=>{});return true;}finally{relayInFlight.delete(job);}
 }
 
@@ -1474,7 +1554,7 @@ async function handleCommand(sock, msg) {
   if (!msg || !msg.message || msg.key.fromMe) return;
   const chat = msg.key.remoteJid || '';
   const raw = getText(msg.message).trim();
-  if (!isGroupJid(chat)) { if (/^\.link\s+/i.test(raw) && /^\d+@(?:s\.whatsapp\.net|lid)$/.test(chat)) { try { const id=usablePrivateJid(msg.key.remoteJidAlt)||usablePrivateJid(chat);  B.acceptLink(raw.split(/\s+/)[1],id); await sendText(sock,chat,'Akun terhubung! Kembali ke Discord dan gunakan os!help.'); } catch(e){await sendText(sock,chat,e.message);} } return; }
+  if (!isGroupJid(chat)) { if (/^\.link\s+/i.test(raw) && /^\d+@(?:s\.whatsapp\.net|lid)$/.test(chat)) { try { const id=usablePrivateJid(msg.key.remoteJidAlt)||usablePrivateJid(chat);  B.acceptLink(raw.split(/\s+/)[1],id); await sendText(sock,chat,'Akun terhubung! Kembali ke Discord dan gunakan os!help.'); } catch(e){await sendText(sock,chat,e.message);} } else { await privateChat.handle(sock,chat,msg,raw,loadConfig()); } return; }
   const config = loadConfig();
   if(await forwardOrderReply(sock,chat,msg,raw,config))return;
   if (chat === config.adminGroupId && await announcements.handle(sock,chat,msg,raw,config)) return;
@@ -1498,6 +1578,7 @@ async function handleCommand(sock, msg) {
   const parts = raw.slice(1).split(/\s+/).filter(Boolean);
   if (!parts.length) return;
   const command = normalizeCommand(parts[0]);
+  if(chat===config.groupId&&command==='order'&&websiteOnly())return sendText(sock,chat,"Hii, lovelies! ♡ Pemesanan baru melalui https://orivela.web.id",msg);
   if (chat === config.groupId && command === "order" && !storeIsOpen()) {
     return sendStoreClosedReminder(sock, chat, msg);
   }
@@ -1608,9 +1689,7 @@ async function handleCommand(sock, msg) {
   // Formulir lama tetap disimpan di data/texts.json; hanya label yang ditampilkan diubah.
   // Parser di order-system.js menerima Device maupun Device/Lokasi untuk kompatibilitas.
   if (publicText) {
-    const response = command === 'order'
-      ? publicText.replace(/\bDevice\s*[:：]/gi, 'Device/Lokasi :')
-      : publicText;
+    const response = command === 'order' ? Delivery.FORM : publicText;
     return sendText(sock, chat, response, msg);
   }
 
@@ -1704,11 +1783,26 @@ async function connect() {
       promos.tick(sock,c).catch(e=>console.error('Promo watcher:',e.message));
       startMiningWatcher(sock);
       startStoreSchedule(sock);
+      startWebsiteConnection(sock);
+      // Resolve the owner's channel invitation using the existing WA session.
+      if (!channelIdResolved && !channelLookupRunning) {
+        channelLookupRunning = true;
+        Promise.resolve().then(async () => {
+          if (typeof sock.newsletterMetadata !== 'function') throw Error('newsletterMetadata unavailable');
+          const meta = await sock.newsletterMetadata('invite', '0029Vb9NNAVLikgIdiGHOC2M');
+          const jid = meta?.id;
+          if (!/^\d+@newsletter$/.test(String(jid || ''))) throw Error('Channel JID unavailable');
+          channelIdResolved = true;
+          console.log('[ORIVELA CHANNEL ID] ' + jid);
+        }).catch(() => console.error('[ORIVELA CHANNEL ID] Lookup failed. Check channel link and Baileys newsletter support.')).finally(() => { channelLookupRunning = false; });
+      }
+
     }
     if (update.connection === 'close') {
       const reason = update.lastDisconnect?.error?.output?.statusCode;
       const loggedOut = reason === DisconnectReason.loggedOut;
       console.log('Koneksi terputus; reason =', reason ?? 'unknown');
+      stopWebsiteConnection(sock);
       activeSocket = null; B.waSender=null;
       stopStoreSchedule();
       if (miningInterval) { clearInterval(miningInterval); miningInterval = null; }
@@ -1724,6 +1818,8 @@ async function connect() {
       }
     }
   });
+  sock.ev.on('messages.update', updates => {if(activeSocket===sock)privateOrder.observe(sock,updates);});
+  sock.ev.on('message-receipt.update', updates => {if(activeSocket===sock)privateOrder.observeReceipts(sock,updates);});
   sock.ev.on('messages.upsert', ({ type, messages }) => {
     if (activeSocket !== sock || type !== 'notify') return;
     for (const msg of messages || []) {
@@ -1761,5 +1857,5 @@ if (require.main === module) {
     process.exitCode = 1;
   });
 }
-B.wa={orders,promos,game:luckyverse,loadConfig,discordOrderAction,adminLocks,adminOrderMessage};
-module.exports = { performDiscordOrderAction,actualBuyer,forwardOrderReply, connect, loadConfig, getText, localId, IDsForParticipant, phoneFromJid, handleCommand, AdminLocks, adminLocks, orders, resolveOrderReference, luckyverse, voucherPrivateMessage, voucherAdminMessage, resolvePrivateJid, promos, sweepPayments, paymentDue, jakartaClock, storeIsOpen, startStoreSchedule, stopStoreSchedule, handleStoreClosedReminder };
+B.wa={orders,promos,game:luckyverse,loadConfig,discordOrderAction,adminLocks,adminOrderMessage,catalogRows};
+module.exports = { privateChat, performDiscordOrderAction,actualBuyer,forwardOrderReply, connect, loadConfig, getText, localId, IDsForParticipant, phoneFromJid, handleCommand, AdminLocks, adminLocks, orders, resolveOrderReference, luckyverse, voucherPrivateMessage, voucherAdminMessage, resolvePrivateJid, promos, sweepPayments, paymentDue, jakartaClock, storeIsOpen, startStoreSchedule, stopStoreSchedule, handleStoreClosedReminder };

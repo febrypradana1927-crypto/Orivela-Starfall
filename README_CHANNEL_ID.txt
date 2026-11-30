@@ -1,0 +1,1 @@
+Stop bot lama. Backup wa/orivela-main-fixed.js, extract ZIP di root bot dengan overwrite. Start bot. Cari [ORIVELA CHANNEL ID] pada console. Tidak mengubah config, token, session atau tujuan pengiriman. Hanya lookup metadata; tidak mengirim pesan ke channel. Belum diuji dengan WhatsApp nyata.

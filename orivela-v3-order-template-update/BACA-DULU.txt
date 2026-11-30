@@ -1,0 +1,15 @@
+ORIVELA V3 — ORDER TEMPLATE UPDATE
+
+Dapat dipasang di source Luckyverse Bot Update, Private Chat Update, Chat Reply Fix, atau WA Delivery Fix yang dikenal. Tidak perlu pasang patch chat sebelumnya lagi. Installer menolak file berbeda; jangan paksa overwrite. Backup hosting sebelum update (jaga token dan session privat). Tidak mengganti luckyverse-game.js, konfigurasi, database runtime, katalog harga, QRIS atau session.
+
+1. Stop bot, upload ZIP, Extract di folder utama.
+2. Startup sementara: node orivela-v3-order-template-update/apply.js && npm install --allow-git=all --no-audit --no-fund && node index.js
+3. Cek ORIVELA Order Template Update OK; kembalikan startup normal: npm install --allow-git=all --no-audit --no-fund && node index.js
+4. Cek order percobaan. Pastikan WA dan Discord online. Tidak perlu /setup jika kategori WA Orders sudah ada.
+5. Staff: pilih SKU, verifikasi pembayaran, Kirim Akun Privat (isi label yang muncul, tipe & durasi otomatis), pastikan buyer benar-benar menerima, klik Selesaikan. Notifikasi grup lama tetap dikirim; DONE pribadi juga diajukan ke WA.
+6. Buyer mengirim screenshot login biasa ke DM bot; jika beberapa order cocok, reply pesan pengiriman atau caption .bukti #ID_ORDER. Screenshot diteruskan ke room privat untuk pemeriksaan. Batas 5 jam sejak DONE. Jangan tampilkan OTP/password. Foto setelah batas waktu masih dapat diterima selama belum diarsipkan, diberi tanda terlambat. Tidak ada penolakan garansi otomatis.
+7. Chat biasa Discord -> WA ditunda; teks DM biasa tidak diteruskan. Bukti bayar/order tetap menggunakan alur lama.
+
+Templates: wa/order-delivery-templates.json (23 produk). Hanya kirim akses yang sah untuk didistribusikan. Produk tanpa template tidak dikirim otomatis; produk yang belum ada SKU aktif belum bisa dipesan.
+
+Uji lokal: sintaks Node, render 23 template dan validasi, parser form, penerusan bukti dengan mock, kompatibilitas installer 4 versi dan pengulangan installer. Jaringan WA/DC asli belum diuji. Status pending/server bukan bukti buyer menerima. Jangan kirim ulang akses otomatis jika hasil tidak pasti. Bila patch menolak file, kirim file JS yang disebut (bukan token, auth, .env atau database).

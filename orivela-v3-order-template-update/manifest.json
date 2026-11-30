@@ -1,0 +1,60 @@
+[
+  {
+    "path": "discord/index.js",
+    "old": [
+      "d9717a88f595aa93a5e50c4d9a6e196e990fa5203eee2f9aa003baa9d22f5cca",
+      "eb95953f5c49621747555cd3a9d1748cee382d0767b29a7bb5cd5a8bc0339b02"
+    ],
+    "new": "39e7b89ccece4aa05d1e942dc15db18fa5018ab5b2805fe3048854eeebe21b30"
+  },
+  {
+    "path": "discord/lib/wa-control.js",
+    "old": [
+      "8ce9dfd0c6e736083930cafa6a71ddadef9858a3f8acd77bc12fe87c8d04b6ac",
+      "da536335702ae6d4be822d26fb4bd6334c086b20514463f40357c284655b5a6a",
+      "f7fd3b126ae6ec4f3ba85814fd2fa4998bb00e706572fa3fbfb0c79cc2b2bf63"
+    ],
+    "new": "9a7b5753fa7b72ad8c7edb1a108b737fd21a26826aa82d9a1b6679d097bc04c4"
+  },
+  {
+    "path": "wa/order-delivery-template.js",
+    "old": [
+      null
+    ],
+    "new": "8777fb08606b9f35be89eb3455fb08aa8d818b61378914e9b3ec7b30f7d7c07e"
+  },
+  {
+    "path": "wa/order-delivery-templates.json",
+    "old": [
+      null
+    ],
+    "new": "130b8483b32c6f216f1b6f7ce8da302f32690698d80d8d2bf7921756c95aabc0"
+  },
+  {
+    "path": "wa/order-system.js",
+    "old": [
+      "9fd78b24b62ffa843b6f3cb7acf90c58a7b69c6474344dbb10d238526d235f92"
+    ],
+    "new": "91a5922095c7527c7d990101852cff701aa5ba28d1dd8e6640cbb97fe566caa9"
+  },
+  {
+    "path": "wa/orivela-main-fixed.js",
+    "old": [
+      "13f0fa012898c6112b95a2122c6d72e6c4b657562995738fa603b16c0b7fd638",
+      "39278a80cfd87acf87b339652a28849d98c9677a7afe8188c2bf33ab75f0f8cf",
+      "684cd7da1e5268d0e8c8179ee9a7fa46a52fedf6972ce248c56ab41630ba68d1",
+      "b648688ca240425bd7773eb4b208c3178a39f4d4f1b7c877299b952a27fa8b4f"
+    ],
+    "new": "bfe1a805f15520b19f8826052f3064bd9ed45b5a99a1cc0a04a415375c7c5d68"
+  },
+  {
+    "path": "wa/private-order-chat.js",
+    "old": [
+      "05b443d69d0b5ecf45637d3356be95717fdd92d843c3c3914e3e2d6e295584b5",
+      "08d1452f56268918decd0bd00aa3d68af0393521cdfd0891e07867f358ec9f5f",
+      null,
+      "f307527ceab00763713c0be033f9c1ae6e3b2146e7a3bb7822db7fcf5bd9cf95"
+    ],
+    "new": "5a516089f415adbb4b83e3ff8c86942adf5c7835d90c184751fd30a03f1de4ee"
+  }
+]
