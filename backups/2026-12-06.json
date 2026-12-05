@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-11-28T17:38:37.806Z",
+  "createdAt": "2026-12-05T17:00:16.190Z",
   "files": {
     "shared-data/state.json": {
       "version": 1,
@@ -356,7 +356,7 @@
       "promos": [],
       "counter": 11,
       "welcomeQueue": {},
-      "backupDay": "2026-11-29",
+      "backupDay": "2026-12-06",
       "waRooms": {
         "ORV-575AF0DED966": {
           "channel": "1575448990798053496",
@@ -422,6 +422,18 @@
           "channel": "1576205696733683726",
           "panel": "1576205699828949145",
           "sig": "{\"embeds\":[{\"color\":12034275,\"title\":\"✦ WhatsApp Order · ORV-15E0EF5031F1\",\"description\":\"**Status:** DONE\\n**Staff:** Merc | Netflix 3K\\n**Total:** Rp30.000\\n**Data akun:** Terkirim privat\\n✦ NEW ORDER | ORIVELA STARFALL ✦\\nID: #ORV-15E0EF5031F1\\nNama / Username: Jordan\\nNomor WA buyer: +6281649620402\\nProduk (isian buyer): p085\\nVarian / Tipe: Chat GPT Plus\\nDurasi: 1 month\\nDevice/Lokasi: kaltim\\nVoucher: -\\nDiskon voucher: Rp0\\nPaket terkunci: P085 | ChatGPT | Sharing Plus | 1 Month\\nTotal tagihan: Rp30.000\\nKirim ulang: .qris #ORV-15E0EF5031F1\\nVerifikasi setelah dana masuk: .paid #ORV-15E0EF5031F1 30000\\nSetelah pesanan selesai: .d #ORV-15E0EF5031F1\",\"footer\":{\"text\":\"ORIVELA Starfall · your digital space ☾\"}}],\"components\":[{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:ambil\",\"label\":\"Ambil / Pilih SKU\",\"style\":1,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:qris\",\"label\":\"Kirim Ulang QRIS\",\"style\":2,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:paid\",\"label\":\"Verifikasi Bayar\",\"style\":3,\"disabled\":true}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:reply\",\"label\":\"Balas ke Grup WA\",\"style\":1,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:send\",\"label\":\"Kirim Akun Privat\",\"style\":3,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:d\",\"label\":\"Selesaikan\",\"style\":3,\"disabled\":true}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:cancel\",\"label\":\"Batalkan\",\"style\":4,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:lepas\",\"label\":\"Lepas Staff\",\"style\":2,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:archive\",\"label\":\"Arsipkan\",\"style\":2,\"disabled\":false}]}],\"allowedMentions\":{\"parse\":[]}}",
+          "archived": true
+        },
+        "ORV-16EC738CA4FE": {
+          "channel": "1576608887791026367",
+          "panel": "1576608890072731749",
+          "sig": "{\"embeds\":[{\"color\":12034275,\"title\":\"✦ WhatsApp Order · ORV-16EC738CA4FE\",\"description\":\"**Status:** DONE\\n**Staff:** Merc | Netflix 3K\\n**Total:** Rp20.000\\n**Data akun:** Terkirim privat\\n✦ NEW ORDER | ORIVELA STARFALL ✦\\nID: #ORV-16EC738CA4FE\\nNama / Username: Fajar\\nNomor WA buyer: +6281818251740\\nProduk (isian buyer): Chatgpt\\nVarian / Tipe: sharing plus\\nDurasi: 1 week\\nDevice/Lokasi: solo\\nVoucher: -\\nDiskon voucher: Rp0\\nPaket terkunci: P084 | ChatGPT | Sharing Plus | 1 Week\\nTotal tagihan: Rp20.000\\nKirim ulang: .qris #ORV-16EC738CA4FE\\nVerifikasi setelah dana masuk: .paid #ORV-16EC738CA4FE 20000\\nSetelah pesanan selesai: .d #ORV-16EC738CA4FE\",\"footer\":{\"text\":\"ORIVELA Starfall · your digital space ☾\"}}],\"components\":[{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:ambil\",\"label\":\"Ambil / Pilih SKU\",\"style\":1,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:qris\",\"label\":\"Kirim Ulang QRIS\",\"style\":2,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:paid\",\"label\":\"Verifikasi Bayar\",\"style\":3,\"disabled\":true}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:reply\",\"label\":\"Balas ke Grup WA\",\"style\":1,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:send\",\"label\":\"Kirim Akun Privat\",\"style\":3,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:d\",\"label\":\"Selesaikan\",\"style\":3,\"disabled\":true}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:cancel\",\"label\":\"Batalkan\",\"style\":4,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:lepas\",\"label\":\"Lepas Staff\",\"style\":2,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:archive\",\"label\":\"Arsipkan\",\"style\":2,\"disabled\":false}]}],\"allowedMentions\":{\"parse\":[]}}",
+          "archived": true
+        },
+        "ORV-B3A849CAE10C": {
+          "channel": "1576864046962049125",
+          "panel": "1576864048945958984",
+          "sig": "{\"embeds\":[{\"color\":12034275,\"title\":\"✦ WhatsApp Order · ORV-B3A849CAE10C\",\"description\":\"**Status:** DONE\\n**Staff:** Hany | Netflix 3rb\\n**Total:** Rp4.000\\n**Data akun:** Diterima perangkat buyer\\n**DONE privat:** Diajukan · cek penerimaan\\n**Bukti login:** Sudah diperiksa staff\\n✦ NEW ORDER | ORIVELA STARFALL ✦\\nID: #ORV-B3A849CAE10C\\nNama / Username: Erni\\nNomor WA buyer: +6281347115912\\nProduk (isian buyer): Viu\\nVarian / Tipe: priv\\nDurasi: 1y\\nDevice: TV, HP\\nLokasi: bppn\\nVoucher: -\\nDiskon voucher: Rp0\\nPaket terkunci: P054 | Viu | - | 1 Year\\nTotal tagihan: Rp4.000\\nKirim ulang: .qris #ORV-B3A849CAE10C\\nVerifikasi setelah dana masuk: .paid #ORV-B3A849CAE10C 4000\\nSetelah pesanan selesai: .d #ORV-B3A849CAE10C\",\"footer\":{\"text\":\"ORIVELA Starfall · your digital space ☾\"}}],\"components\":[{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:ambil\",\"label\":\"Ambil / Pilih SKU\",\"style\":1,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:qris\",\"label\":\"Kirim Ulang QRIS\",\"style\":2,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:paid\",\"label\":\"Verifikasi Bayar\",\"style\":3,\"disabled\":true}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:send\",\"label\":\"Kirim Akun Privat\",\"style\":3,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:d\",\"label\":\"Selesaikan\",\"style\":3,\"disabled\":true}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:cancel\",\"label\":\"Batalkan\",\"style\":4,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:lepas\",\"label\":\"Lepas Staff\",\"style\":2,\"disabled\":true},{\"type\":2,\"custom_id\":\"waorder:archive\",\"label\":\"Arsipkan\",\"style\":2,\"disabled\":false}]},{\"type\":1,\"components\":[{\"type\":2,\"custom_id\":\"waorder:codes\",\"label\":\"List Kode\",\"style\":2,\"disabled\":false},{\"type\":2,\"custom_id\":\"waorder:proof\",\"label\":\"Bukti Dicek\",\"style\":3,\"disabled\":true}]}],\"allowedMentions\":{\"parse\":[]}}",
           "archived": true
         }
       }
@@ -539,7 +551,10 @@
           "deliveryAttemptAt": "2026-11-26T11:50:45.634Z",
           "deliverySentAt": "2026-11-26T11:50:46.342Z",
           "doneAt": "2026-11-26T11:53:17.314Z",
-          "doneNotifiedAt": "2026-11-26T11:53:17.937Z"
+          "doneNotifiedAt": "2026-11-26T11:53:17.937Z",
+          "privateChat": {
+            "routeJid": "42219646009453@lid"
+          }
         },
         {
           "sourceKey": "120363428563686180@g.us|3A132E424AC04F5DA9F0|181531238764635@lid",
@@ -1047,6 +1062,135 @@
           "deliverySentAt": "2026-11-28T12:13:44.335Z",
           "doneAt": "2026-11-28T12:45:34.448Z",
           "doneNotifiedAt": "2026-11-28T12:45:34.983Z"
+        },
+        {
+          "sourceKey": "120363428563686180@g.us|AC9683CA87CDFD8B092F510E888D6CF7|11192886116527@lid",
+          "groupId": "120363428563686180@g.us",
+          "buyerJid": "11192886116527@lid",
+          "buyerAccountId": "6281818251740@s.whatsapp.net",
+          "buyerPhone": "+6281818251740",
+          "buyerPhoneSource": "WhatsApp",
+          "name": "Fajar",
+          "product": "ChatGPT",
+          "variant": "Sharing Plus",
+          "duration": "1 Week",
+          "device": "solo",
+          "requestedPackage": {
+            "product": "Chatgpt",
+            "variant": "sharing plus",
+            "duration": "1 week"
+          },
+          "adminSelectRequired": true,
+          "sku": "P084",
+          "originalPrice": 20000,
+          "discount": 0,
+          "total": 20000,
+          "voucher": null,
+          "quote": {
+            "key": {
+              "remoteJid": "120363428563686180@g.us",
+              "id": "AC9683CA87CDFD8B092F510E888D6CF7",
+              "participant": "11192886116527@lid",
+              "fromMe": false
+            },
+            "message": {
+              "conversation": "✦ FORMAT ORDER ORIVELA ♡\nNama / Username : Fajar\nProduk : Chatgpt \nVarian / Tipe : sharing plus \nDurasi : 1 week\nDevice/Lokasi : solo\nVoucher : -\n\nSalin dan isi form ini. Lihat .harga NamaProduk untuk daftar paket. Admin akan mengonfirmasi paket sebelum QRIS dikirim. Satu form untuk satu item. Voucher opsional; isi - bila tidak punya. Jangan kirim password/OTP."
+            }
+          },
+          "id": "ORV-16EC738CA4FE",
+          "createdAt": "2026-11-29T14:40:43.800Z",
+          "status": "DONE",
+          "amount": 20000,
+          "waReplyIds": [
+            "3EB0CAAFF252A0F2D66EF1",
+            "3EB043940782F988B25570"
+          ],
+          "adminNotifiedAt": "2026-11-29T14:40:44.450Z",
+          "packageConfirmedAt": "2026-11-29T14:43:35.462Z",
+          "paymentExpiresAt": "2026-11-29T15:13:35.464Z",
+          "invoiceSentAt": "2026-11-29T14:43:37.373Z",
+          "paidAt": "2026-11-29T14:57:35.031Z",
+          "processingRequestedAt": "2026-11-29T14:57:35.031Z",
+          "processingNotifiedAt": "2026-11-29T14:57:35.558Z",
+          "deliveryAttemptAt": "2026-11-29T15:22:21.744Z",
+          "deliverySentAt": "2026-11-29T15:22:22.351Z",
+          "doneAt": "2026-11-29T15:22:31.573Z",
+          "doneNotifiedAt": "2026-11-29T15:22:32.098Z"
+        },
+        {
+          "sourceKey": "120363428563686180@g.us|ACDD30343CFE7C67C8B95AA6AF846F5F|42219646009453@lid",
+          "groupId": "120363428563686180@g.us",
+          "buyerJid": "42219646009453@lid",
+          "buyerAccountId": "6281347115912@s.whatsapp.net",
+          "buyerPhone": "+6281347115912",
+          "buyerPhoneSource": "WhatsApp",
+          "name": "Erni",
+          "product": "Viu",
+          "variant": "-",
+          "duration": "1 Year",
+          "device": "TV, HP",
+          "location": "bppn",
+          "requestedPackage": {
+            "product": "Viu",
+            "variant": "priv",
+            "duration": "1y"
+          },
+          "adminSelectRequired": true,
+          "sku": "P054",
+          "originalPrice": 8000,
+          "discount": 0,
+          "total": 4000,
+          "voucher": null,
+          "quote": {
+            "key": {
+              "remoteJid": "120363428563686180@g.us",
+              "id": "ACDD30343CFE7C67C8B95AA6AF846F5F",
+              "participant": "42219646009453@lid",
+              "fromMe": false
+            },
+            "message": {
+              "conversation": "✦ FORMAT ORDER ORIVELA ♡\nNama / Username : Erni\nProduk : Viu\nVarian / Tipe : priv\nDurasi : 1y\nDevice : TV, HP\nLokasi : bppn\nVoucher : -\n\nSalin dan isi form ini. Lihat .harga NamaProduk untuk daftar paket. Admin akan mengonfirmasi paket sebelum QRIS dikirim. Satu form untuk satu item. Voucher opsional; isi - bila tidak punya. Jangan kirim password/OTP."
+            }
+          },
+          "id": "ORV-B3A849CAE10C",
+          "createdAt": "2026-11-30T07:34:42.139Z",
+          "status": "DONE",
+          "amount": 4000,
+          "waReplyIds": [
+            "3EB040D1C9DA149456CE7B",
+            "3EB05FFDA8593755197C54"
+          ],
+          "adminNotifiedAt": "2026-11-30T07:34:43.223Z",
+          "packageConfirmedAt": "2026-11-30T07:35:03.158Z",
+          "promoId": "PR-D11296D8",
+          "promoDiscount": 4000,
+          "paymentExpiresAt": "2026-11-30T08:05:03.161Z",
+          "invoiceSentAt": "2026-11-30T07:35:08.226Z",
+          "paidAt": "2026-11-30T07:37:23.809Z",
+          "processingRequestedAt": "2026-11-30T07:37:23.809Z",
+          "processingNotifiedAt": "2026-11-30T07:37:24.159Z",
+          "deliveryAttemptAt": "2026-11-30T07:37:55.763Z",
+          "privateChat": {
+            "ids": [
+              "3EB0B479EE353F838C2A6F",
+              "3EB0B148C97986B436BF8C"
+            ],
+            "routeJid": "42219646009453@lid",
+            "closedAt": "2026-11-30T09:09:44.661Z"
+          },
+          "deliverySentAt": "2026-11-30T07:37:58.024Z",
+          "deliveryTransportStatus": "received",
+          "waForwarded": [
+            "private:AC4EAD78CA770C1CF57D0B08734BF508"
+          ],
+          "loginProofAt": "2026-11-30T07:43:50.330Z",
+          "loginProofReviewedAt": "2026-11-30T08:36:26.241Z",
+          "loginProofReviewedBy": "459919983204630530",
+          "doneAt": "2026-11-30T08:36:35.725Z",
+          "doneNotifiedAt": "2026-11-30T08:36:36.323Z",
+          "donePrivateAttemptAt": "2026-11-30T08:36:36.325Z",
+          "donePrivateSentAt": "2026-11-30T08:36:42.604Z",
+          "donePrivateTransportStatus": "pending"
         }
       ]
     },
@@ -1141,6 +1285,22 @@
           ],
           "name": "Merc | Netflix 3K",
           "at": "2026-11-28T12:00:02.868Z"
+        },
+        "ORV-16EC738CA4FE": {
+          "key": "dc:645225437404069889",
+          "ids": [
+            "dc:645225437404069889"
+          ],
+          "name": "Merc | Netflix 3K",
+          "at": "2026-11-29T14:43:35.462Z"
+        },
+        "ORV-B3A849CAE10C": {
+          "key": "dc:459919983204630530",
+          "ids": [
+            "dc:459919983204630530"
+          ],
+          "name": "Hany | Netflix 3rb",
+          "at": "2026-11-30T07:35:03.157Z"
         }
       },
       "messages": {
@@ -1156,7 +1316,9 @@
         "120363434318778222@g.us|3EB0AE1A36A53951D37FFE": "ORV-9304B9E097D5",
         "120363434318778222@g.us|3EB0D5A020220CD7A99001": "ORV-80643E6CC732",
         "120363434318778222@g.us|3EB0325A73B2E9281CD732": "ORV-9304B9E097D5",
-        "120363434318778222@g.us|3EB062F8313A58E4F2D96B": "ORV-15E0EF5031F1"
+        "120363434318778222@g.us|3EB062F8313A58E4F2D96B": "ORV-15E0EF5031F1",
+        "120363434318778222@g.us|3EB04E5BFD0FC183D9F4C5": "ORV-16EC738CA4FE",
+        "120363434318778222@g.us|3EB00CF1BA4B474FA7DE81": "ORV-B3A849CAE10C"
       }
     },
     "wa/data/promotions.json": {
@@ -1183,6 +1345,46 @@
           "closedAt": 1795597557561,
           "reason": "Waktu habis",
           "endNotifiedAt": 1795599983688
+        },
+        {
+          "id": "PR-D11296D8",
+          "groupId": null,
+          "creator": "459919983204630530",
+          "prices": [
+            {
+              "sku": "P054",
+              "price": 4000,
+              "original": 8000,
+              "product": "Viu",
+              "variant": "-",
+              "duration": "1 Year"
+            }
+          ],
+          "slots": 3,
+          "caption": "Nonton drama favorit selama setahun cuma 4 ribuan! Yuk, order sebelum kehabisan, lovelies! ♡",
+          "startAt": 1796022132127,
+          "endsAt": 1796281332127,
+          "closedAt": 1796305563327,
+          "reason": "Waktu habis"
+        },
+        {
+          "id": "PR-DBBA29A7",
+          "groupId": null,
+          "creator": "459919983204630530",
+          "prices": [
+            {
+              "sku": "P105",
+              "price": 3000,
+              "original": 8000,
+              "product": "Alight Motion",
+              "variant": "Private",
+              "duration": "1 Year"
+            }
+          ],
+          "slots": 5,
+          "caption": "YUKK DI ABISINN SLOTNYA",
+          "startAt": 1796022466890,
+          "endsAt": 1796627266890
         }
       ]
     },
@@ -1248,6 +1450,18 @@
           "amount": 30000,
           "payload": "00020101021226610014COM.GO-JEK.WWW01189360091433937614160210G3937614160303UMI51440014ID.CO.QRIS.WWW0215ID10266216094070303UMI5204799353033605405300005802ID5916Orivela Starfall6010BALIKPAPAN61057612562140703A01110362163049FF8",
           "createdAt": "2026-11-28T12:00:02.875Z"
+        },
+        "ORV-16EC738CA4FE": {
+          "id": "ORV-16EC738CA4FE",
+          "amount": 20000,
+          "payload": "00020101021226610014COM.GO-JEK.WWW01189360091433937614160210G3937614160303UMI51440014ID.CO.QRIS.WWW0215ID10266216094070303UMI5204799353033605405200005802ID5916Orivela Starfall6010BALIKPAPAN61057612562140703A01110362163047E84",
+          "createdAt": "2026-11-29T14:43:35.464Z"
+        },
+        "ORV-B3A849CAE10C": {
+          "id": "ORV-B3A849CAE10C",
+          "amount": 4000,
+          "payload": "00020101021226610014COM.GO-JEK.WWW01189360091433937614160210G3937614160303UMI51440014ID.CO.QRIS.WWW0215ID10266216094070303UMI520479935303360540440005802ID5916Orivela Starfall6010BALIKPAPAN61057612562140703A011103621630496B5",
+          "createdAt": "2026-11-30T07:35:03.161Z"
         }
       }
     },
@@ -1292,6 +1506,26 @@
           }
         },
         "2026-11-29": {
+          "open": {
+            "120363428563686180@g.us": true,
+            "120363434318778222@g.us": true
+          },
+          "closed": {
+            "120363428563686180@g.us": true,
+            "120363434318778222@g.us": true
+          }
+        },
+        "2026-11-30": {
+          "open": {
+            "120363428563686180@g.us": true,
+            "120363434318778222@g.us": true
+          },
+          "closed": {
+            "120363428563686180@g.us": true,
+            "120363434318778222@g.us": true
+          }
+        },
+        "2026-12-01": {
           "open": {},
           "closed": {
             "120363428563686180@g.us": true,
@@ -1307,26 +1541,27 @@
           "id": "267246437949527@lid",
           "name": "Hany | Netflix 3rb",
           "balance": 110002973,
-          "xp": 10,
+          "xp": 20,
           "items": {
-            "stone": 0,
-            "coal": 0,
-            "copper": 0,
-            "iron": 0,
-            "silver": 0,
-            "gold": 0,
-            "ruby": 0,
-            "diamond": 0
+            "stone": 530,
+            "coal": 132,
+            "copper": 80,
+            "iron": 25,
+            "silver": 24,
+            "gold": 3,
+            "ruby": 2,
+            "diamond": 0,
+            "emerald": 2
           },
           "pickaxe": "wooden",
-          "durability": 19,
-          "energy": 20,
-          "energyUpdatedAt": 1795696958754,
+          "durability": 18,
+          "energy": 19,
+          "energyUpdatedAt": 1796023555463,
           "lastDaily": null,
           "area": "stone",
           "gamesPlayed": 0,
           "gamesWon": 0,
-          "totalMined": 1,
+          "totalMined": 2,
           "miningJob": null,
           "createdAt": "2026-11-25T10:20:41.256Z"
         },
