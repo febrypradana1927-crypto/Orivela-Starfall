@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-11-30T17:25:58.176Z",
+  "createdAt": "2026-12-07T17:00:33.650Z",
   "files": {
     "shared-data/state.json": {
       "version": 1,
@@ -356,7 +356,7 @@
       "promos": [],
       "counter": 11,
       "welcomeQueue": {},
-      "backupDay": "2026-12-01",
+      "backupDay": "2026-12-08",
       "waRooms": {
         "ORV-575AF0DED966": {
           "channel": "1575448990798053496",
@@ -1363,7 +1363,9 @@
           "slots": 3,
           "caption": "Nonton drama favorit selama setahun cuma 4 ribuan! Yuk, order sebelum kehabisan, lovelies! ♡",
           "startAt": 1796022132127,
-          "endsAt": 1796281332127
+          "endsAt": 1796281332127,
+          "closedAt": 1796305563327,
+          "reason": "Waktu habis"
         },
         {
           "id": "PR-DBBA29A7",
@@ -1382,7 +1384,9 @@
           "slots": 5,
           "caption": "YUKK DI ABISINN SLOTNYA",
           "startAt": 1796022466890,
-          "endsAt": 1796627266890
+          "endsAt": 1796627266890,
+          "closedAt": 1796627274580,
+          "reason": "Waktu habis"
         }
       ]
     },
