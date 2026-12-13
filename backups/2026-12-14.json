@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-06T17:00:30.654Z",
+  "createdAt": "2026-12-13T17:00:22.950Z",
   "files": {
     "shared-data/state.json": {
       "version": 1,
@@ -356,7 +356,7 @@
       "promos": [],
       "counter": 11,
       "welcomeQueue": {},
-      "backupDay": "2026-12-07",
+      "backupDay": "2026-12-14",
       "waRooms": {
         "ORV-575AF0DED966": {
           "channel": "1575448990798053496",
@@ -1384,7 +1384,9 @@
           "slots": 5,
           "caption": "YUKK DI ABISINN SLOTNYA",
           "startAt": 1796022466890,
-          "endsAt": 1796627266890
+          "endsAt": 1796627266890,
+          "closedAt": 1796627274580,
+          "reason": "Waktu habis"
         }
       ]
     },
