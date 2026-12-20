@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-13T17:00:22.950Z",
+  "createdAt": "2026-12-20T17:01:21.248Z",
   "files": {
     "shared-data/state.json": {
       "version": 1,
@@ -356,7 +356,7 @@
       "promos": [],
       "counter": 11,
       "welcomeQueue": {},
-      "backupDay": "2026-12-14",
+      "backupDay": "2026-12-21",
       "waRooms": {
         "ORV-575AF0DED966": {
           "channel": "1575448990798053496",
